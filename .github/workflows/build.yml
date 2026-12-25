@@ -59,4 +59,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/release-files.mjs
-          gh release create "$GITHUB_REF_NAME" release/*.exe release/latest.json --title "SmoothCurve Studio ${GITHUB_REF_NAME#v}" --notes-file release/notes.md
+          title="SmoothCurve Studio ${GITHUB_REF_NAME#v}"
+          # The release already exists if the tag was made on GitHub's release page.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/*.exe release/latest.json --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file release/notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" release/*.exe release/latest.json --title "$title" --notes-file release/notes.md
+          fi

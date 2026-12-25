@@ -112,7 +112,7 @@ Run the tests with `npm test`, and `cargo test` inside `src-tauri`.
 
 1. Add the update signing key once, as a repository secret named `TAURI_SIGNING_PRIVATE_KEY`. It has to match the public key in `src-tauri/tauri.conf.json`.
 2. Raise the version in `package.json`, and add a section for it to `CHANGELOG.md`. The app shows that text when it offers the update.
-3. Push a matching tag, such as `v0.3.0`. GitHub builds, signs and publishes the installer.
+3. Publish a release with a matching new tag, such as `v0.3.0`, or push that tag. GitHub builds and signs the installer, then adds it to the release with the notes.
 
 </details>
 
