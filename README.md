@@ -1,63 +1,128 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128.png" width="88" alt="">
+
 # SmoothCurve Studio
 
-Desktop keyframe curve editor with a live preview, plus panels that apply the curve inside Premiere Pro and After Effects. Built with Tauri v2, Rust and React.
+**See how a keyframe curve feels before you use it.**
 
-![SmoothCurve Studio](docs/screenshot.png)
+A Windows curve editor for video editors, with a live preview and panels for After Effects and Premiere Pro.
 
-**Early version.** The app runs, but the panels have only been tested against stand-ins, not the real Premiere and After Effects. Reports are welcome in Issues.
+[![Windows build](https://github.com/VecPrime/SmoothCurve-Studio/actions/workflows/build.yml/badge.svg)](https://github.com/VecPrime/SmoothCurve-Studio/actions/workflows/build.yml)
 
-## Run and build (Windows)
+<img src="docs/demo.gif" width="800" alt="Dragging a curve handle while the preview updates, then choosing a preset and switching to a spring">
 
-You need [Node 22+](https://nodejs.org), [Rust 1.94+](https://rustup.rs) and the Visual Studio C++ Build Tools.
+</div>
 
-```
-npm install
-npm run tauri dev      # run it
-npm run tauri build    # installer in src-tauri/target/release/bundle/nsis
-```
+> [!NOTE]
+> **Early version.** The panels have only been tested against simulated versions of After Effects and Premiere so far. If something breaks, please [open an issue](https://github.com/VecPrime/SmoothCurve-Studio/issues).
 
-`.github/workflows/build.yml` builds the same installer on every push. Download it from the run in the Actions tab, or push a tag like `v0.1.0` to publish it under Releases.
+## Features
 
-Tests:
+**Shape the curve**
+- Drag bezier handles, with snapping and exact number fields
+- Springs with stiffness, damping and mass
+- Anticipation, overshoot, and stepped motion on 2s, 3s or 4s
+- Mirror, flip, swap or reset in one click
+- A separate curve for each axis of Position or Scale
 
-```
-cd src-tauri && cargo test    # maths, exports, storage, panel link
-npm test                      # panels, against stand-ins for Adobe's scripting objects
-```
+**Feel it first**
+- Preview it as a move, scale, spin, fade, all of them together, or a title card
+- Ghost frames show the speed: close together is slow, far apart is fast
+- Compare side by side with linear, ease in-out, or a curve you pinned
+- A speed graph behind the curve shows sudden jumps
 
-## Panels
+**Reuse it**
+- 19 presets that play when you hover over them
+- Save, tag, search, import and export your own
+- Your last 8 curves, one click away
+- Copy as CSS, Framer Motion, SwiftUI, JSON, or an After Effects or Premiere script
 
-Click **Connect Premiere or After Effects** in the app.
+<img src="docs/screenshot.png" alt="The full window: curve editor on the left, a preview compared with linear in the middle, presets on the right">
 
-**After Effects:** Install panel copies one file. Restart After Effects, then open Window > SmoothCurve Studio.jsx. Turn on Preferences > Scripting & Expressions > Allow Scripts to Write Files and Access Network, or the app can't tell that the panel is open. To install by hand, choose Save file, then File > Scripts > Install ScriptUI Panel in After Effects.
+## Get the app
 
-**Premiere (25.6 or later):** Install panel hands a `.ccx` plugin to Creative Cloud. The plugin isn't signed by Adobe, so expect a warning. If Creative Cloud refuses it, turn on Preferences > Plugins > Enable developer mode in Premiere and load `panels/premiere-uxp` with Adobe's UXP Developer Tool.
+There's no release yet. To try the latest build:
 
-### What each host can do
+1. Open the [latest successful build](https://github.com/VecPrime/SmoothCurve-Studio/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and click the top run. You need to be signed in to GitHub.
+2. Download **SmoothCurve-Studio-installer** at the bottom of the page, unzip it and run the installer.
 
-| | After Effects | Premiere |
+The app isn't signed, so Windows may show a warning.
+
+## Connect your editor
+
+The app works by itself. To apply curves straight to your keyframes, click **Connect Premiere or After Effects** and install the panel for your editor.
+
+<details>
+<summary><b>After Effects</b></summary>
+
+1. Click **Install panel**, then restart After Effects.
+2. Turn on **Preferences > Scripting & Expressions > Allow Scripts to Write Files and Access Network**. Without it, the app can't tell that the panel is open.
+3. Open **Window > SmoothCurve Studio.jsx**.
+4. Select two or more keyframes and click **Apply to After Effects** in the app.
+
+To install it by hand, choose **Save file** in the app, then use **File > Scripts > Install ScriptUI Panel** in After Effects.
+
+</details>
+
+<details>
+<summary><b>Premiere Pro (25.6 or later)</b></summary>
+
+1. Click **Install panel** and accept the prompt from Creative Cloud. The plugin isn't signed by Adobe, so expect a warning.
+2. Open **Window > UXP Plugins > SmoothCurve Studio**.
+3. Select a clip that has at least two keyframes and put the playhead between them.
+4. Click **Apply to Premiere** in the app.
+
+If Creative Cloud refuses the plugin, turn on **Preferences > Plugins > Enable developer mode** in Premiere and load the `panels/premiere-uxp` folder with Adobe's UXP Developer Tool.
+
+</details>
+
+| | After Effects | Premiere Pro |
 |---|---|---|
-| Works on | Selected keyframes | Selected clips: the move at the playhead, or every move |
-| Bezier curves | Real ease handles | Baked keyframes |
-| Springs, stepped motion | Baked keyframes | Baked keyframes |
-| Overshoot on Position | Baked keyframes | Baked keyframes |
+| **Works on** | The keyframes you select | The clip you select: the move at the playhead, or every move |
+| **Bezier curves** | Real ease handles you can edit | Baked keyframes |
+| **Springs and stepped motion** | Baked keyframes | Baked keyframes |
+| **Overshoot on Position** | Baked keyframes | Baked keyframes |
 
-Premiere's plugin API can't report selected keyframes or set custom handles, which is why it differs. Applying again replaces the earlier bake. If you edit the baked keyframes by hand, undo or delete them before applying again.
-
-## How it fits together
-
-- `src-tauri/src/curve_math.rs`: bezier and spring solving, speed, baking
-- `src-tauri/src/export.rs`: code export and the data sent to panels
-- `src-tauri/src/presets.rs`: presets, history, preferences
-- `src-tauri/src/bridge.rs`: link to the panels and their installers
-- `src/`: interface. `src/lib/curves.ts` also solves beziers so dragging redraws without waiting for Rust; tests hold the two to the same values
-- `panels/`: both panels. `npm run panels` assembles them into `panels/dist`, which the app embeds
-
-The app and panels share a folder, `%APPDATA%\com.smoothcurve.studio\bridge`. There is no network port.
+Premiere doesn't let plugins see which keyframes are selected or set custom handles, so the curve is written as extra keyframes. Applying again replaces them. If you've edited them by hand, undo or delete them first.
 
 ## Shortcuts
 
-- `Shift` + drag: keep a handle flat, so that side can't overshoot
-- `Alt` + drag: ignore snapping, and move one handle when Link handles is on
-- Arrow keys on a handle: 1% steps, or 10% with `Shift`
-- `Space`: play or pause
+| Keys | What it does |
+|---|---|
+| <kbd>Shift</kbd> + drag | Keeps the handle flat, so that side can't overshoot |
+| <kbd>Alt</kbd> + drag | Ignores snapping, and moves one handle when they're linked |
+| Arrow keys on a handle | Moves it 1%, or 10% with <kbd>Shift</kbd> |
+| <kbd>Space</kbd> | Plays or pauses the preview |
+
+## Build it yourself
+
+You need [Node 22+](https://nodejs.org), [Rust 1.94+](https://rustup.rs) and the Visual Studio C++ Build Tools.
+
+```sh
+npm install
+npm run tauri dev      # run it
+npm run tauri build    # build the installer
+```
+
+Run the tests with `npm test`, and `cargo test` inside `src-tauri`.
+
+<details>
+<summary><b>How the code is organized</b></summary>
+
+Built with Tauri v2, Rust, React, Tailwind CSS and Framer Motion.
+
+| Path | What's there |
+|---|---|
+| `src/` | The interface |
+| `src-tauri/src/curve_math.rs` | Bezier and spring solving, speed, keyframe baking |
+| `src-tauri/src/export.rs` | Code export and the data sent to the panels |
+| `src-tauri/src/presets.rs` | Presets, history and preferences |
+| `src-tauri/src/bridge.rs` | The link to the panels, and their installers |
+| `panels/` | Both panels. `npm run panels` packs them into `panels/dist`, which the app includes |
+
+The app and the panels talk through files in `%APPDATA%\com.smoothcurve.studio\bridge`, so no network port is opened.
+
+`src/lib/curves.ts` also solves curves, so dragging redraws without waiting for Rust. The tests check that both give the same values.
+
+</details>
