@@ -31,7 +31,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg2Nzk2OEQ0MzFCMTk2MUQKUldRZGxyRXgxR2g1aG0ycnIrV2g2WXhoQWRvbytmOERTUU4wT3FyVTNhcWw2cmZBRUVFUDVMWXQK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEMxMkU4NTk5OTA4RUZERjQKUldUMC9ZNlFtWVV1d1pxNTN2d09FMG1oQ3FleU1OWkFZUVhMUEJZemtaaTNqWUtoZm55OSs3UUMK",
       "endpoints": ["https://github.com/VecPrime/SmoothCurve-Studio/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }
