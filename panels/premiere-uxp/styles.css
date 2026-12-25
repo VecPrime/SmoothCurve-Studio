@@ -1,0 +1,15 @@
+body { margin: 0; padding: 12px; font-size: 12px; color: #e8eaee; background-color: #1d1d1d; }
+#graph { position: relative; height: 120px; border-radius: 8px; background-color: #121418; margin-bottom: 8px; overflow: hidden; }
+.dot { position: absolute; width: 3px; height: 3px; border-radius: 2px; background-color: #007aff; }
+#name { font-size: 13px; margin-bottom: 10px; }
+#props { margin-bottom: 10px; }
+.prop { padding: 6px 8px; margin-bottom: 3px; border-radius: 6px; background-color: #292a2d; color: #a9adb5; cursor: pointer; }
+.prop.on { background-color: #0a3f78; color: #ffffff; }
+.empty { color: #a9adb5; }
+#range { display: flex; flex-direction: row; margin-bottom: 10px; }
+.choice { flex: 1; padding: 6px; text-align: center; color: #a9adb5; background-color: #292a2d; cursor: pointer; }
+.choice.on { color: #ffffff; background-color: #45484e; }
+#apply { padding: 9px; text-align: center; font-size: 13px; border-radius: 8px; color: #ffffff; background-color: #0068d9; cursor: pointer; }
+#apply.off { color: #a9adb5; background-color: #292a2d; }
+#note { margin-top: 10px; color: #c2c6cd; }
+#note.bad { color: #ffb4a8; }

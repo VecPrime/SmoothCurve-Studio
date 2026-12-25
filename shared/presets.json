@@ -1,0 +1,21 @@
+[
+  { "id": "b-smooth", "name": "Smooth", "category": "Smooth", "tags": ["camera"], "curve": { "mode": "bezier", "x1": 0.65, "y1": 0, "x2": 0.35, "y2": 1 } },
+  { "id": "b-silk", "name": "Silk", "category": "Smooth", "tags": ["camera", "zoom"], "curve": { "mode": "bezier", "x1": 0.85, "y1": 0, "x2": 0.15, "y2": 1 } },
+  { "id": "b-drift", "name": "Drift", "category": "Smooth", "tags": ["camera"], "curve": { "mode": "bezier", "x1": 0.37, "y1": 0, "x2": 0.63, "y2": 1 } },
+  { "id": "b-snap", "name": "Snap", "category": "Snappy", "tags": ["text", "snappy"], "curve": { "mode": "bezier", "x1": 0.2, "y1": 0.9, "x2": 0.1, "y2": 1 } },
+  { "id": "b-punch", "name": "Punch in", "category": "Snappy", "tags": ["zoom", "snappy"], "curve": { "mode": "bezier", "x1": 0.7, "y1": 0, "x2": 0.05, "y2": 1 } },
+  { "id": "b-click", "name": "Click", "category": "Snappy", "tags": ["text"], "curve": { "mode": "bezier", "x1": 0.4, "y1": 0, "x2": 0, "y2": 1 } },
+  { "id": "b-pop", "name": "Pop", "category": "Overshoot", "tags": ["text"], "curve": { "mode": "bezier", "x1": 0.34, "y1": 1.56, "x2": 0.64, "y2": 1 } },
+  { "id": "b-settle", "name": "Soft overshoot", "category": "Overshoot", "tags": ["text", "camera"], "curve": { "mode": "bezier", "x1": 0.3, "y1": 0.2, "x2": 0.2, "y2": 1.25 } },
+  { "id": "b-windup", "name": "Wind-up", "category": "Overshoot", "tags": ["zoom"], "curve": { "mode": "bezier", "x1": 0.68, "y1": -0.4, "x2": 0.27, "y2": 1.4 } },
+  { "id": "b-bounce", "name": "Bounce", "category": "Bounce", "tags": ["text"], "curve": { "mode": "spring", "stiffness": 260, "damping": 14, "mass": 1 } },
+  { "id": "b-jelly", "name": "Jelly", "category": "Bounce", "tags": ["text"], "curve": { "mode": "spring", "stiffness": 320, "damping": 8, "mass": 1 } },
+  { "id": "b-weight", "name": "Heavy landing", "category": "Bounce", "tags": ["camera"], "curve": { "mode": "spring", "stiffness": 120, "damping": 14, "mass": 2 } },
+  { "id": "b-whip", "name": "Whip", "category": "Whip", "tags": ["camera", "snappy"], "curve": { "mode": "bezier", "x1": 0.95, "y1": 0, "x2": 0.05, "y2": 1 } },
+  { "id": "b-whipout", "name": "Whip out", "category": "Whip", "tags": ["camera"], "curve": { "mode": "bezier", "x1": 0.95, "y1": 0.05, "x2": 0.8, "y2": 0.05 } },
+  { "id": "b-in", "name": "Ease in", "category": "Ease in", "tags": [], "curve": { "mode": "bezier", "x1": 0.42, "y1": 0, "x2": 1, "y2": 1 } },
+  { "id": "b-instrong", "name": "Strong ease in", "category": "Ease in", "tags": ["zoom"], "curve": { "mode": "bezier", "x1": 0.8, "y1": 0, "x2": 0.9, "y2": 0.4 } },
+  { "id": "b-out", "name": "Ease out", "category": "Ease out", "tags": [], "curve": { "mode": "bezier", "x1": 0, "y1": 0, "x2": 0.58, "y2": 1 } },
+  { "id": "b-outstrong", "name": "Strong ease out", "category": "Ease out", "tags": ["text"], "curve": { "mode": "bezier", "x1": 0.1, "y1": 0.7, "x2": 0.1, "y2": 1 } },
+  { "id": "b-linear", "name": "Linear", "category": "Linear", "tags": [], "curve": { "mode": "bezier", "x1": 0.33, "y1": 0.33, "x2": 0.67, "y2": 0.67 } }
+]
