@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { start } from "./lib/store";
+import { animatePresses } from "./lib/press";
 import "./styles.css";
 
-void start();
+animatePresses();
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

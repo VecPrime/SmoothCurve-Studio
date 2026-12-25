@@ -2,6 +2,7 @@ mod bridge;
 mod curve_math;
 mod export;
 mod presets;
+mod updates;
 
 use bridge::{Bridge, Host, PanelStatus};
 use curve_math::{CurveSpec, Solved};
@@ -130,16 +131,19 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             app.manage(Bridge::new(dir.join("bridge")));
             app.manage(Store::new(dir));
             app.manage(FullSize::default());
+            app.manage(updates::Pending::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             solve_curve, export_code, copy_code, load_saved, save_presets, save_history, save_prefs, export_pack,
-            import_pack, save_panel_file, install_panel, publish_curve, panel_status, set_pinned, set_compact, minimize, close
+            import_pack, save_panel_file, install_panel, publish_curve, panel_status, set_pinned, set_compact, minimize, close,
+            updates::check_update, updates::install_update
         ])
         .run(tauri::generate_context!())
         .expect("SmoothCurve Studio couldn't start");

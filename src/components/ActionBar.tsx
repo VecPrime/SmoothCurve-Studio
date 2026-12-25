@@ -38,8 +38,8 @@ export function ActionBar() {
       {live.length > 1 && !compact && <Tabs label="Send to" value={to!} onChange={(h) => set({ host: h })} options={live.map((h) => ({ value: h, label: HOST_NAME[h] }))} />}
       {to && <button className="icon-btn" aria-label="Panel setup" title="Panel setup" aria-expanded={open === "panels"} onClick={() => setOpen(open === "panels" ? null : "panels")}><Icon name="plug" /></button>}
       {to ? (
-        <motion.button whileTap={{ scale: 0.97 }} className={`btn btn-primary h-10 ${compact ? "flex-1" : "px-5"}`} disabled={busy}
-          onClick={async () => { setBusy(true); await applyTo(to); setBusy(false); }}>{busy ? "Applying" : `Apply to ${HOST_NAME[to]}`}</motion.button>
+        <button className={`btn btn-primary h-10 ${compact ? "flex-1" : "px-5"}`} disabled={busy}
+          onClick={async () => { setBusy(true); await applyTo(to); setBusy(false); }}>{busy ? "Applying" : `Apply to ${HOST_NAME[to]}`}</button>
       ) : (
         <button className={`btn btn-primary h-10 ${compact ? "flex-1" : "px-5"}`} aria-expanded={open === "panels"} onClick={() => setOpen(open === "panels" ? null : "panels")}>{compact ? "Connect" : "Connect Premiere or After Effects"}</button>
       )}

@@ -56,7 +56,7 @@ export function CurveControls() {
               </span>
             </div>
             <div className="grid grid-cols-4 gap-1.5">
-              {TRANSFORMS.map((t) => <motion.button key={t.kind} whileTap={{ scale: 0.95 }} className="btn !px-1 text-xs" title={t.title} onClick={() => s.transform(t.kind)}>{t.label}</motion.button>)}
+              {TRANSFORMS.map((t) => <button key={t.kind} className="btn !px-1 text-xs" title={t.title} onClick={() => s.transform(t.kind)}>{t.label}</button>)}
             </div>
             <div className="flex gap-4">
               <Slider label="Anticipation" min={0} max={0.8} step={0.01} value={clamp(-c.y1, 0, 0.8)} format={percent} onChange={(v) => s.edit({ y1: v ? -v : 0, x1: v && c.x1 < 0.2 ? 0.35 : c.x1 })} />

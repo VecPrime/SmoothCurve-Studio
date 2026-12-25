@@ -47,7 +47,7 @@ There's no release yet. To try the latest build:
 1. Open the [latest successful build](https://github.com/VecPrime/SmoothCurve-Studio/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and click the top run. You need to be signed in to GitHub.
 2. Download **SmoothCurve-Studio-installer** at the bottom of the page, unzip it and run the installer.
 
-The app isn't signed, so Windows may show a warning.
+The app isn't signed, so Windows may show a warning. Once a release is out, the app will tell you about newer versions and can update itself.
 
 ## Connect your editor
 
@@ -108,6 +108,15 @@ npm run tauri build    # build the installer
 Run the tests with `npm test`, and `cargo test` inside `src-tauri`.
 
 <details>
+<summary><b>Publishing a release</b></summary>
+
+1. Add the update signing key once, as a repository secret named `TAURI_SIGNING_PRIVATE_KEY`. It has to match the public key in `src-tauri/tauri.conf.json`.
+2. Raise the version in `package.json`, and add a section for it to `CHANGELOG.md`. The app shows that text when it offers the update.
+3. Push a matching tag, such as `v0.3.0`. GitHub builds, signs and publishes the installer.
+
+</details>
+
+<details>
 <summary><b>How the code is organized</b></summary>
 
 Built with Tauri v2, Rust, React, Tailwind CSS and Framer Motion.
@@ -119,6 +128,7 @@ Built with Tauri v2, Rust, React, Tailwind CSS and Framer Motion.
 | `src-tauri/src/export.rs` | Code export and the data sent to the panels |
 | `src-tauri/src/presets.rs` | Presets, history and preferences |
 | `src-tauri/src/bridge.rs` | The link to the panels, and their installers |
+| `src-tauri/src/updates.rs` | Finding and installing new versions |
 | `panels/` | Both panels. `npm run panels` packs them into `panels/dist`, which the app includes |
 
 The app and the panels talk through files in `%APPDATA%\com.smoothcurve.studio\bridge`, so no network port is opened.

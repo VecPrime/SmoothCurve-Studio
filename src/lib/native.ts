@@ -1,4 +1,4 @@
-import { invoke, isTauri } from "@tauri-apps/api/core";
+import { Channel, invoke, isTauri } from "@tauri-apps/api/core";
 import builtIn from "../../shared/presets.json";
 import { LINEAR, type Curve, type Direction } from "./curves";
 
@@ -38,6 +38,12 @@ export const native = {
   installPanel: (host: Host) => call<string>("install_panel", { host }),
   publish: (motion: Motion, apply: Host | null) => call<number>("publish_curve", { motion, apply }),
   panels: (): Promise<PanelStatus[]> => (desktop ? invoke("panel_status") : Promise.resolve([])),
+  checkUpdate: () => call<{ version: string; notes: string } | null>("check_update"),
+  installUpdate: (onProgress: (done: number) => void) => {
+    const progress = new Channel<number>();
+    progress.onmessage = onProgress;
+    return call<void>("install_update", { progress });
+  },
   pin: (pinned: boolean) => quiet(call("set_pinned", { pinned })),
   compact: (compact: boolean) => quiet(call("set_compact", { compact })),
   minimize: () => quiet(call("minimize")),

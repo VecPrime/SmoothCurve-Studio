@@ -44,9 +44,9 @@ export function Slider({ label, value, min, max, step, format, onChange }: {
 
 export function Toggle({ label, on, title, onChange }: { label: string; on: boolean; title?: string; onChange: (on: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={on} title={title} onClick={() => onChange(!on)} className="flex items-center gap-2 rounded-md text-xs">
+    <button type="button" role="switch" aria-checked={on} title={title} onClick={() => onChange(!on)} className="toggle flex items-center gap-2 rounded-md text-xs">
       <span className={`flex h-[18px] w-[30px] shrink-0 items-center rounded-full p-[2px] transition-colors ${on ? "justify-end bg-accent" : "justify-start bg-white/18"}`}>
-        <motion.span layout className="size-[14px] rounded-full bg-white shadow" />
+        <motion.span layout className="thumb h-[14px] w-[14px] rounded-full bg-white shadow" />
       </span>
       <span className={on ? "text-ink" : "text-dim"}>{label}</span>
     </button>
@@ -90,5 +90,5 @@ const PATHS = {
   sound: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", trash: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", plus: "M12 5v14M5 12h14", check: "M5 13l4 4L19 7",
 };
 export const Icon = ({ name, size = 16 }: { name: keyof typeof PATHS; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={PATHS[name]} /></svg>
+  <svg key={name} className="icon-in" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={PATHS[name]} /></svg>
 );

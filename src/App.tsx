@@ -1,17 +1,21 @@
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActionBar } from "./components/ActionBar";
 import { CurveControls } from "./components/CurveControls";
 import { CurveEditor } from "./components/CurveEditor";
 import { Preview } from "./components/Preview";
 import { Presets } from "./components/Presets";
+import { Splash } from "./components/Splash";
 import { TargetBar } from "./components/TargetBar";
 import { TitleBar } from "./components/TitleBar";
+import { UpdatePrompt } from "./components/UpdatePrompt";
 import { togglePlay } from "./lib/clock";
 import { useStore } from "./lib/store";
 
 export function App() {
   const compact = useStore((s) => s.compact);
+  const [ready, setReady] = useState(false);
+  const finish = useCallback(() => setReady(true), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,6 +51,8 @@ export function App() {
           </main>
         )}
         <Toast />
+        {ready && <UpdatePrompt />}
+        <Splash onDone={finish} />
       </div>
     </MotionConfig>
   );
